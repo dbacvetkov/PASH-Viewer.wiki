@@ -10,30 +10,30 @@ create index pg_stat_activity_history_idx on pg_stat_activity_history(sample_tim
 
 3. Function, which will take 60 snapshots every 1 minute:
 
-CREATE OR REPLACE FUNCTION pg_stat_activity_snapshot() RETURNS void AS
-$$
-DECLARE
-start_ts timestamp := (select clock_timestamp());
-ldiff numeric := 0;
-BEGIN
-	WHILE ldiff < 60
-	LOOP
-		insert into pg_stat_activity_history SELECT clock_timestamp() as sample_time, datname, pid, usesysid, usename, backend_type, application_name, client_hostname, client_addr, wait_event_type, wait_event, query, query_start, 1000 * EXTRACT(EPOCH FROM (clock_timestamp()-query_start)) as duration from pg_stat_activity where state='active' and pid != pg_backend_pid();
-		perform pg_stat_clear_snapshot();
-		perform pg_sleep(1);
-		ldiff := EXTRACT (EPOCH FROM (clock_timestamp() - start_ts));
-	END LOOP;
-END
-$$ LANGUAGE plpgsql;
+`CREATE OR REPLACE FUNCTION pg_stat_activity_snapshot() RETURNS void AS`
+`$$`
+`DECLARE`
+`start_ts timestamp := (select clock_timestamp());`
+`ldiff numeric := 0;`
+`BEGIN`
+	`WHILE ldiff < 60`
+	`LOOP`
+		`insert into pg_stat_activity_history SELECT clock_timestamp() as sample_time, datname, pid, usesysid, usename, backend_type, application_name, client_hostname, client_addr, wait_event_type, wait_event, query, query_start, 1000 * EXTRACT(EPOCH FROM (clock_timestamp()-query_start)) as duration from pg_stat_activity where state='active' and pid != pg_backend_pid();`
+		`perform pg_stat_clear_snapshot();`
+		`perform pg_sleep(1);`
+		`ldiff := EXTRACT (EPOCH FROM (clock_timestamp() - start_ts));`
+	`END LOOP;`
+`END`
+`$$ LANGUAGE plpgsql;`
 
 4. Bash script, which will run pg_stat_activity_snapshot function:
 
 cat /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh
-#!/bin/bash
-export PATH=$PATH:$HOME/bin:/opt/rh/rh-postgresql10/root/usr/bin
-export LD_LIBRARY_PATH=/opt/rh/rh-postgresql10/root/usr/lib64
-export PGDATA=/var/opt/rh/rh-postgresql10/lib/pgsql/data
-/opt/rh/rh-postgresql10/root/usr/bin/psql -c "SELECT pg_stat_activity_snapshot();" >/dev/null
+`#!/bin/bash`
+`export PATH=$PATH:$HOME/bin:/opt/rh/rh-postgresql10/root/usr/bin`
+`export LD_LIBRARY_PATH=/opt/rh/rh-postgresql10/root/usr/lib64`
+`export PGDATA=/var/opt/rh/rh-postgresql10/lib/pgsql/data`
+`/opt/rh/rh-postgresql10/root/usr/bin/psql -c "SELECT pg_stat_activity_snapshot();" >/dev/null`
 
 5. Crontab:
 
