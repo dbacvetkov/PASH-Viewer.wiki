@@ -1,4 +1,4 @@
-If you need a historical data of your database active sessions for viewing it later in PASH-viewer, then:
+If you need a historical data of your database active sessions for viewing it later in PASH-viewer, then do:
 
 1. Table for storing historical data:
 ```sql
@@ -45,4 +45,10 @@ export PGDATA=/var/opt/rh/rh-postgresql10/lib/pgsql/data
 5. Crontab:
 ```bash
 *     *       *       *       *       /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh
+```
+
+6. Set up deletion of old data as you wish. Queries fFor example^
+```sql
+delete from pg_stat_activity_history where sample_time < clock_timestamp() - interval '1 day';
+delete from pg_stat_activity_history where sample_time < clock_timestamp() - interval '15 min';
 ```
