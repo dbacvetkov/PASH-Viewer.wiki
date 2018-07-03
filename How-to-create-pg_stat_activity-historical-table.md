@@ -8,7 +8,8 @@ from pg_stat_activity where 1=2;
 2. 
 create index pg_stat_activity_history_idx on pg_stat_activity_history(sample_time);
 
-3.
+3. Function, which will take 60 snapshots every 1 minute:
+
 CREATE OR REPLACE FUNCTION pg_stat_activity_snapshot() RETURNS void AS
 $$
 DECLARE
