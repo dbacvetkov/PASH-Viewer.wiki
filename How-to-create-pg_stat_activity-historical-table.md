@@ -47,7 +47,7 @@ export PGDATA=/var/opt/rh/rh-postgresql10/lib/pgsql/data
 *     *       *       *       *       /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh
 ```
 
-6. Set up deletion of old data as you wish. Queries fFor example^
+6. Set up deletion of old data as you wish. Queries for example:
 ```sql
 delete from pg_stat_activity_history where sample_time < clock_timestamp() - interval '1 day';
 delete from pg_stat_activity_history where sample_time < clock_timestamp() - interval '15 min';
