@@ -44,5 +44,5 @@ export PGDATA=/var/opt/rh/rh-postgresql10/lib/pgsql/data
 
 5. Crontab:
 ```bash
-`*     *       *       *       *       /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh`
+*     *       *       *       *       /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh
 ```
