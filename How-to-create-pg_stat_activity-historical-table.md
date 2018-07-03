@@ -25,7 +25,7 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
-4.
+4. Bash script, which will run pg_stat_activity_snapshot function:
 cat /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh
 #!/bin/bash
 export PATH=$PATH:$HOME/bin:/opt/rh/rh-postgresql10/root/usr/bin
@@ -33,5 +33,5 @@ export LD_LIBRARY_PATH=/opt/rh/rh-postgresql10/root/usr/lib64
 export PGDATA=/var/opt/rh/rh-postgresql10/lib/pgsql/data
 /opt/rh/rh-postgresql10/root/usr/bin/psql -c "SELECT pg_stat_activity_snapshot();" >/dev/null
 
-5.
-*     *       *       *       *       /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh
+5. Crontab:
+`*     *       *       *       *       /var/opt/rh/rh-postgresql10/lib/pgsql/script/pg_stat_activity_snapshot.sh`
