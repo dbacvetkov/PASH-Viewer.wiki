@@ -13,6 +13,6 @@ Requirements:
 
 ![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/pv_explain_02.png)
 
-4. After that wait while your query appears in the Top SQL, click on it and go to the SQL Plan tab.
+4. After that wait while your query appears in the Top SQL, click on it and go to the SQL Plan tab. In this example i have caught two different plans, because in my test_table i have 1 record for id=1 and ~10000 records for id=2.
 
 ![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/pv_explain_03.png)
