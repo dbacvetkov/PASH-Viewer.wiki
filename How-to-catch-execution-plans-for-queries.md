@@ -1,12 +1,13 @@
-With PASH-Viewer you can catch execution plans for your queries. Maybe not all of them, but something.
+With PASH-Viewer you can catch execution plans for your queries.
+(but maybe not all of them)
 
-You should:
+Requirements:
 
 1. In connection settings write the name of the database, you application work with. In my case this is the default "postgres", but probably you use different database name.
 
 ![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/pv_explain_01.png)
 
-2. If tables, your queries wotk with, locate in "public" schema, you can left the field Schema blank. Otherwise, put here the name of schema, in which your tables locate.
+2. If tables, your queries wotk with, locate in "public" schema, you can left the field Schema blank. Otherwise, put here the name of schema, in which your tables locate. Entered value will be added to search_path of the PASH-Viewer session, to be able to find objects from EXPLAIN command.
 
 ![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/pv_explain_02.png)
 
