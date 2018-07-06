@@ -7,7 +7,9 @@ Requirements:
 
 ![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/pv_explain_01.png)
 
-2. If tables, your queries wotk with, locate in "public" schema, you can left the field Schema blank. Otherwise, put here the name of schema, in which your tables locate. Entered value will be added to search_path of the PASH-Viewer session, to be able to find objects from EXPLAIN command.
+2. If tables, your queries work with, locate in "public" schema, you can left the field Schema blank. Otherwise, put here the name of schema, in which your tables locate. Entered value will be added to search_path of the PASH-Viewer session, to be able to find objects from EXPLAIN command.
+
+3. After the connection established, choose explain command frequency.
 
 ![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/pv_explain_02.png)
 
