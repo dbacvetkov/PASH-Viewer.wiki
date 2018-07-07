@@ -12,3 +12,5 @@ where state = 'active' and pid != pg_backend_pid();
 Each 15 second PASH-Viewer averages data and displays it on the graph, grouping by wait_event_type (like wait_class in Oracle). You can switch to the Details tab and inspect wait events of the specific type.
 
 You can select a period on the graph and view the Top SQLs of that period. For this to work, PASH-Viewer parse query text and normalize it - replace literals with $1, $2 etc... It allows to group the same queries with different variables into the single SQL_ID.
+
+If you click on some SQLID in the Top SQL - you can view its text and execution plan. About working with plans read: https://github.com/dbacvetkov/PASH-Viewer/wiki/How-to-catch-execution-plans-for-queries
