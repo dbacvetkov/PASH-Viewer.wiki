@@ -1,10 +1,12 @@
 Оnce a second PASH-Viewer make a request to the database view pg_stat_activity:
 ```sql
-SELECT current_timestamp, datname, pid, usesysid, usename, application_name, backend_type, 
+SELECT current_timestamp, 
+datname, pid, usesysid, usename, application_name, backend_type, 
 coalesce(client_hostname, client_addr::text, 'localhost') as client_hostname, 
 wait_event_type, wait_event, query, query_start, 
 1000 * EXTRACT(EPOCH FROM (clock_timestamp()-query_start)) as duration 
-from pg_stat_activity where state='active' and pid != pg_backend_pid();
+from pg_stat_activity 
+where state='active' and pid != pg_backend_pid();
 ```
 
 Each 15 second PASH-Viewer averages data and displays it on the graph, grouping by wait_event_type (like wait_class in Oracle). You can switch to the Details tab and inspect wait events of the specific type.
