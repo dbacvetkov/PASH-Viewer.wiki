@@ -7,4 +7,4 @@ wait_event_type, wait_event, query, query_start,
 from pg_stat_activity where state='active' and pid != pg_backend_pid();
 ```
 
-After 15 second PASH-Viewer averages data and displays it on the graph, grouping by wait_event_type (like wait_class in Oracle). You can switch to the Details tab and inspect wait events of the specific type.
+Each 15 second PASH-Viewer averages data and displays it on the graph, grouping by wait_event_type (like wait_class in Oracle). You can switch to the Details tab and inspect wait events of the specific type.
