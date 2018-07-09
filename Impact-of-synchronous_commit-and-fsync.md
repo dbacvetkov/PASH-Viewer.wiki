@@ -1,4 +1,4 @@
-Let's look for example at the charts with database load when different values of synchronous_commit/fsync a set.
+Let's look for example at the charts with database load when different values of synchronous_commit/fsync are set.
 
 I used a pgbench with the following parameters:
 ```bash
