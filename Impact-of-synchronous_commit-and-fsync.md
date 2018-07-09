@@ -14,6 +14,9 @@ I ran the load three times:
 
 [![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/synchronous_commit_01.png)](https://raw.githubusercontent.com/dbacvetkov/PASH-Viewer/master/screenshots/synchronous_commit_01.png)
 
+You may notice that in second run we got rid of LWLock wait type (deep red).
+Now look at Details -> LWLock and see that it was WALWriteLock (because i have slow disks).
+
 [![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/synchronous_commit_02.png)](https://raw.githubusercontent.com/dbacvetkov/PASH-Viewer/master/screenshots/synchronous_commit_02.png)
 
 [![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/synchronous_commit_03.png)](https://raw.githubusercontent.com/dbacvetkov/PASH-Viewer/master/screenshots/synchronous_commit_03.png)
