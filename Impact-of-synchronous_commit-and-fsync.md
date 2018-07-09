@@ -19,4 +19,4 @@ Now look at Details -> LWLock and see that it was WALWriteLock (because i have s
 
 [![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/synchronous_commit_02.png)](https://raw.githubusercontent.com/dbacvetkov/PASH-Viewer/master/screenshots/synchronous_commit_02.png)
 
-[![](https://github.com/dbacvetkov/PASH-Viewer/blob/master/screenshots/synchronous_commit_03.png)](https://raw.githubusercontent.com/dbacvetkov/PASH-Viewer/master/screenshots/synchronous_commit_03.png)
+Also you may notice that there is not much difference between second and third runs. So there's no point in setting dangerous parameter fsync=off.
