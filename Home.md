@@ -7,3 +7,5 @@
 4. [Can I believe values of Count and AVG Duration columns of Top SQL ?](https://github.com/dbacvetkov/PASH-Viewer/wiki/Can-I-believe-values-of-Count-and-AVG-Duration-columns-of-Top-SQL-%3F)
 
 5. [Example charts: Impact of synchronous_commit and fsync](https://github.com/dbacvetkov/PASH-Viewer/wiki/Impact-of-synchronous_commit-and-fsync).
+
+6. [Support of Active Session History by pgsentinel](https://github.com/dbacvetkov/PASH-Viewer/wiki/Support-of-Active-Session-History-by-pgsentinel).
