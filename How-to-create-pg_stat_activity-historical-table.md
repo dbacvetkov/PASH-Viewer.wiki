@@ -3,7 +3,7 @@ If you need a historical data of your database active sessions for viewing it la
 1. Table for storing historical data:
 ```sql
 create table pg_stat_activity_history as 
-SELECT clock_timestamp() as sample_time, datname, pid, usesysid, usename, backend_type, application_name, client_hostname, client_addr, wait_event_type, wait_event, query, query_start, 1000 * EXTRACT(EPOCH FROM (clock_timestamp()-query_start)) as duration
+,,,SELECT clock_timestamp() as sample_time, datname, pid, usesysid, usename, backend_type, application_name, client_hostname, client_addr, wait_event_type, wait_event, query, query_start, 1000 * EXTRACT(EPOCH FROM (clock_timestamp()-query_start)) as duration
 from pg_stat_activity where 1=2;
 ```
 
